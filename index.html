@@ -216,24 +216,127 @@ button {
   position: relative;
 }
 
-/* 😡 Angry */
+/* 😡 Angry character */
 .angry {
-  font-size: 60px !important;
   background: none !important;
   box-shadow: none !important;
   position: fixed !important;
   animation: shake 0.35s infinite;
-}
-@keyframes shake {
-  50% { transform: scale(1.1) rotate(5deg); }
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto !important;
+  height: auto !important;
 }
 
-/* Fade out angry emoji */
-.fade-out {
-  animation: fadeOut 1s ease forwards;
+@keyframes shake {
+  50% { transform: scale(1.05) rotate(3deg); }
 }
-@keyframes fadeOut {
-  to { opacity: 0; }
+
+/* Angry character structure */
+.angry-character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.angry-head {
+  font-size: 50px;
+  animation: headBob 0.6s ease-in-out infinite;
+}
+
+@keyframes headBob {
+  0%, 100% { 
+    transform: translateY(0);
+  }
+  50% { 
+    transform: translateY(-3px);
+  }
+}
+
+.angry-arms {
+  display: flex;
+  gap: 35px;
+  font-size: 25px;
+  margin-top: -10px;
+  position: relative;
+}
+
+.arm-left {
+  animation: armSwingLeft 0.6s ease-in-out infinite;
+}
+
+.arm-right {
+  animation: armSwingRight 0.6s ease-in-out infinite;
+}
+
+@keyframes armSwingLeft {
+  0%, 100% { 
+    transform: rotate(-20deg);
+  }
+  50% { 
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes armSwingRight {
+  0%, 100% { 
+    transform: rotate(20deg);
+  }
+  50% { 
+    transform: rotate(-20deg);
+  }
+}
+
+.angry-body {
+  font-size: 40px;
+  line-height: 0.8;
+}
+
+.angry-legs {
+  display: flex;
+  gap: 5px;
+  font-size: 30px;
+  margin-top: -5px;
+}
+
+.leg {
+  animation: legWalk 0.6s ease-in-out infinite;
+}
+
+.leg:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.leg:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+@keyframes legWalk {
+  0%, 100% { 
+    transform: rotate(0deg) translateY(0);
+  }
+  50% { 
+    transform: rotate(-15deg) translateY(-5px);
+  }
+}
+
+/* Walk out to the right */
+.walk-out {
+  animation: walkOutRight 3s linear forwards !important;
+}
+
+@keyframes walkOutRight {
+  0% { 
+    left: var(--start-x);
+    top: var(--start-y);
+  }
+  100% { 
+    left: calc(100vw + 150px);
+    top: 50%;
+  }
 }
 
 /* 🏆 Victory */
@@ -434,7 +537,7 @@ let angryInterval = null;
 
 const questions = [
   "Will you be my Valentines?",
-  "Can you be my Valentines?🥺",
+  "Can you be my Valentines?",
   "Can we date on Valentines?"
 ];
 
@@ -456,6 +559,7 @@ function moveNo() {
   no.style.top = Math.random()*120 - 60 + "px";
 }
 
+// Desktop hover
 no.addEventListener("mouseenter", () => {
   if(stage === 2 && dodge < 5){
     moveNo();
@@ -464,36 +568,61 @@ no.addEventListener("mouseenter", () => {
   }
 });
 
-no.addEventListener("click", () => {
+// Mobile/touch support - move on click for last question
+no.addEventListener("click", (e) => {
   if(stage < 2){
     stage++;
     question.textContent = questions[stage];
     yes.style.transform = "scale(1.2)";
     no.style.transform = "scale(0.85)";
+  } else if(stage === 2 && dodge < 5) {
+    // On last question, clicking NO moves it
+    e.preventDefault();
+    moveNo();
+    dodge++;
+    if(dodge === 5) angryMode();
   }
 });
 
-/* 😡 Angry mode with automatic vanish */
+/* 😡 Angry mode with full character body */
 function angryMode(){
-  no.classList.add("angry");
-  no.innerHTML = "😡";
+  // Get current position before transformation
+  const rect = no.getBoundingClientRect();
+  no.style.setProperty('--start-x', rect.left + 'px');
+  no.style.setProperty('--start-y', rect.top + 'px');
   
-  // Move angry emoji around
+  no.classList.add("angry");
+  no.innerHTML = `
+    <div class="angry-character">
+      <div class="angry-head">😡</div>
+      <div class="angry-arms">
+        <span class="arm-left">💪</span>
+        <span class="arm-right">💪</span>
+      </div>
+      <div class="angry-body">👔</div>
+      <div class="angry-legs">
+        <span class="leg">👞</span>
+        <span class="leg">👞</span>
+      </div>
+    </div>
+  `;
+  
+  // Move angry character around
   angryInterval = setInterval(()=>{
-    no.style.left = Math.random()*(window.innerWidth-80)+"px";
-    no.style.top = Math.random()*(window.innerHeight-80)+"px";
+    no.style.left = Math.random()*(window.innerWidth-120)+"px";
+    no.style.top = Math.random()*(window.innerHeight-150)+"px";
   },700);
   
-  // Fade out angry emoji after 5 seconds
-  setTimeout(() => {
-    no.classList.add("fade-out");
-  }, 5000);
-  
-  // Remove NO button completely after 5 minutes (300000ms)
+  // After 5 seconds, walk out to the right
   setTimeout(() => {
     clearInterval(angryInterval);
-    no.remove();
-  }, 300000);
+    no.classList.add("walk-out");
+    
+    // Remove after animation completes
+    setTimeout(() => {
+      no.remove();
+    }, 3000);
+  }, 5000);
 }
 
 /* YES win */
