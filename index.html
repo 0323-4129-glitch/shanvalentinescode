@@ -1,0 +1,515 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine Quest 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffe5f0, #ff99bb 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🌸 Falling petals */
+.petal {
+  position: absolute;
+  top: -50px;
+  font-size: 22px;
+  animation: fall linear infinite;
+  opacity: 0.85;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 🌼 INTRO OVERLAY */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #ffe5f0, #ff99bb 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  animation: introFade 2s ease forwards;
+  animation-delay: 6s;
+}
+
+@keyframes introFade {
+  to { opacity: 0; pointer-events: none; }
+}
+
+/* 🌹 Growing rose from grass */
+.rose-container {
+  width: 220px;
+  height: 300px;
+  position: relative;
+  filter:
+    drop-shadow(0 0 30px rgba(255,200,100,0.9))
+    drop-shadow(0 0 70px rgba(255,180,50,0.8));
+}
+
+/* Grass */
+.grass {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40px;
+  animation: grassGrow 1.5s ease forwards;
+}
+
+@keyframes grassGrow {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+/* Rose growing animation */
+.rose-svg {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  animation: growRose 5s ease forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes growRose {
+  0% { 
+    transform: translateX(-50%) scale(0) translateY(80px); 
+    opacity: 0; 
+  }
+  30% {
+    transform: translateX(-50%) scale(0.3) translateY(40px);
+    opacity: 0.5;
+  }
+  60% { 
+    transform: translateX(-50%) scale(1.1) translateY(-10px); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translateX(-50%) scale(1) translateY(0); 
+  }
+}
+
+.intro-text {
+  position: absolute;
+  bottom: 18%;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 25px #ff9ac2;
+  opacity: 0;
+  animation: textIn 2s ease forwards;
+  animation-delay: 3.8s;
+}
+
+@keyframes textIn {
+  to { opacity: 1; }
+}
+
+/* 🎮 Console */
+.game-console {
+  width: 640px;
+  max-width: 95%;
+  background: linear-gradient(145deg, #ff6b9d, #e91e63);
+  border-radius: 32px;
+  padding: 28px;
+  box-shadow: 0 40px 120px rgba(255,105,180,0.7);
+}
+
+.screen {
+  background: linear-gradient(180deg, #ff85a1, #ff6b9d);
+  border-radius: 24px;
+  padding: 35px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🎮 Title */
+.title {
+  font-family: 'Press Start 2P', cursive;
+  color: #fff;
+  font-size: 22px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 18px #ff1493;
+}
+
+/* 💝 Cute icon offering heart */
+.cute-icon {
+  width: 220px;
+  margin: 10px auto 25px;
+  filter:
+    drop-shadow(0 20px 30px rgba(0,0,0,0.5))
+    drop-shadow(0 0 30px rgba(255,80,120,0.6));
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px) scale(1.03); }
+}
+
+/* 💌 Question */
+.question-box {
+  background: rgba(255,255,255,0.25);
+  padding: 20px;
+  border-radius: 16px;
+  margin: 25px 0;
+  box-shadow: inset 0 0 20px rgba(255,182,193,0.3);
+}
+.question {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* 🎮 Controls */
+.controls {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+button {
+  border: none;
+  font-family: 'Press Start 2P', cursive;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* YES */
+#yes {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #4ade80, #22c55e);
+  box-shadow: 0 8px 0 #15803d, 0 0 30px rgba(74,222,128,0.9);
+  color: #fff;
+  font-size: 16px;
+}
+#yes:hover { transform: scale(1.15); }
+
+/* NO */
+#no {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ef4444, #dc2626);
+  box-shadow: 0 6px 0 #991b1b, 0 0 25px rgba(239,68,68,0.8);
+  color: #fff;
+  font-size: 14px;
+  position: relative;
+}
+
+/* 😡 Angry */
+.angry {
+  font-size: 60px !important;
+  background: none !important;
+  box-shadow: none !important;
+  position: fixed !important;
+  animation: shake 0.35s infinite;
+}
+@keyframes shake {
+  50% { transform: scale(1.1) rotate(5deg); }
+}
+
+/* Fade out angry emoji */
+.fade-out {
+  animation: fadeOut 1s ease forwards;
+}
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+/* 🏆 Victory */
+.victory {
+  animation: pop 1s ease;
+}
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌼 INTRO -->
+<div class="intro">
+  <div class="rose-container">
+    <!-- Grass -->
+    <svg class="grass" viewBox="0 0 220 40">
+      <defs>
+        <linearGradient id="grassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#22c55e"/>
+          <stop offset="100%" stop-color="#166534"/>
+        </linearGradient>
+      </defs>
+      <!-- Grass blades -->
+      <path d="M0,40 L0,20 Q5,10 10,20 L10,40 Z" fill="url(#grassGrad)"/>
+      <path d="M15,40 L15,15 Q20,5 25,15 L25,40 Z" fill="url(#grassGrad)"/>
+      <path d="M30,40 L30,25 Q35,15 40,25 L40,40 Z" fill="url(#grassGrad)"/>
+      <path d="M45,40 L45,18 Q50,8 55,18 L55,40 Z" fill="url(#grassGrad)"/>
+      <path d="M60,40 L60,22 Q65,12 70,22 L70,40 Z" fill="url(#grassGrad)"/>
+      <path d="M75,40 L75,20 Q80,10 85,20 L85,40 Z" fill="url(#grassGrad)"/>
+      <path d="M90,40 L90,16 Q95,6 100,16 L100,40 Z" fill="url(#grassGrad)"/>
+      <path d="M105,40 L105,24 Q110,14 115,24 L115,40 Z" fill="url(#grassGrad)"/>
+      <path d="M120,40 L120,19 Q125,9 130,19 L130,40 Z" fill="url(#grassGrad)"/>
+      <path d="M135,40 L135,21 Q140,11 145,21 L145,40 Z" fill="url(#grassGrad)"/>
+      <path d="M150,40 L150,17 Q155,7 160,17 L160,40 Z" fill="url(#grassGrad)"/>
+      <path d="M165,40 L165,23 Q170,13 175,23 L175,40 Z" fill="url(#grassGrad)"/>
+      <path d="M180,40 L180,20 Q185,10 190,20 L190,40 Z" fill="url(#grassGrad)"/>
+      <path d="M195,40 L195,18 Q200,8 205,18 L205,40 Z" fill="url(#grassGrad)"/>
+      <path d="M210,40 L210,22 Q215,12 220,22 L220,40 Z" fill="url(#grassGrad)"/>
+    </svg>
+
+    <!-- Growing Flower inspired by the crocheted flower -->
+    <svg class="rose-svg" viewBox="0 0 100 200">
+      <defs>
+        <!-- Golden yellow gradient for petals -->
+        <radialGradient id="yellowPetal">
+          <stop offset="0%" stop-color="#ffd700"/>
+          <stop offset="50%" stop-color="#ffc107"/>
+          <stop offset="100%" stop-color="#ff9800"/>
+        </radialGradient>
+        
+        <!-- Purple/maroon gradient for petal accents -->
+        <linearGradient id="purpleAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#9c27b0"/>
+          <stop offset="50%" stop-color="#7b1fa2"/>
+          <stop offset="100%" stop-color="#4a148c"/>
+        </linearGradient>
+        
+        <!-- Center gradient -->
+        <radialGradient id="flowerCenter">
+          <stop offset="0%" stop-color="#fff9c4"/>
+          <stop offset="50%" stop-color="#ffd54f"/>
+          <stop offset="100%" stop-color="#ff9800"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Stem -->
+      <path d="M50 80 Q48 120 50 200"
+            stroke="#2e7d32" stroke-width="5" fill="none"/>
+
+      <!-- Leaves -->
+      <ellipse cx="35" cy="130" rx="14" ry="9" fill="#43a047"/>
+      <ellipse cx="65" cy="150" rx="14" ry="9" fill="#388e3c"/>
+
+      <!-- Six-petaled flower inspired by the photo -->
+      <g transform="translate(50 50)">
+        <!-- Petal 1 (top) -->
+        <g transform="rotate(0)">
+          <ellipse rx="16" ry="28" fill="url(#yellowPetal)"/>
+          <ellipse rx="8" ry="20" fill="url(#purpleAccent)" opacity="0.7"/>
+        </g>
+        
+        <!-- Petal 2 -->
+        <g transform="rotate(60)">
+          <ellipse rx="16" ry="28" fill="url(#yellowPetal)"/>
+          <ellipse rx="8" ry="20" fill="url(#purpleAccent)" opacity="0.7"/>
+        </g>
+        
+        <!-- Petal 3 -->
+        <g transform="rotate(120)">
+          <ellipse rx="16" ry="28" fill="url(#yellowPetal)"/>
+          <ellipse rx="8" ry="20" fill="url(#purpleAccent)" opacity="0.7"/>
+        </g>
+        
+        <!-- Petal 4 -->
+        <g transform="rotate(180)">
+          <ellipse rx="16" ry="28" fill="url(#yellowPetal)"/>
+          <ellipse rx="8" ry="20" fill="url(#purpleAccent)" opacity="0.7"/>
+        </g>
+        
+        <!-- Petal 5 -->
+        <g transform="rotate(240)">
+          <ellipse rx="16" ry="28" fill="url(#yellowPetal)"/>
+          <ellipse rx="8" ry="20" fill="url(#purpleAccent)" opacity="0.7"/>
+        </g>
+        
+        <!-- Petal 6 -->
+        <g transform="rotate(300)">
+          <ellipse rx="16" ry="28" fill="url(#yellowPetal)"/>
+          <ellipse rx="8" ry="20" fill="url(#purpleAccent)" opacity="0.7"/>
+        </g>
+        
+        <!-- Flower center -->
+        <circle r="15" fill="url(#flowerCenter)"/>
+        <circle r="10" fill="#ffd54f"/>
+        <circle r="6" fill="#fff9c4" opacity="0.8"/>
+        
+        <!-- Small decorative dots in center -->
+        <circle cx="0" cy="-3" r="1.5" fill="#ff9800"/>
+        <circle cx="2.5" cy="1.5" r="1.5" fill="#ff9800"/>
+        <circle cx="-2.5" cy="1.5" r="1.5" fill="#ff9800"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- 🎮 GAME -->
+<div class="game-console">
+  <div class="screen" id="screen">
+    <div class="title">💖 VALENTINE QUEST 💖</div>
+
+    <!-- Cute character offering heart -->
+    <svg class="cute-icon" viewBox="0 0 200 240">
+      <defs>
+        <radialGradient id="heartGlow">
+          <stop offset="0%" stop-color="#ff6b9d"/>
+          <stop offset="100%" stop-color="#e11d48"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Cute character body -->
+      <circle cx="100" cy="140" r="50" fill="#ffd6e8"/>
+      
+      <!-- Face -->
+      <circle cx="85" cy="135" r="8" fill="#1a1a2e"/>
+      <circle cx="115" cy="135" r="8" fill="#1a1a2e"/>
+      
+      <!-- Blush -->
+      <circle cx="70" cy="145" r="10" fill="#ff9ac2" opacity="0.5"/>
+      <circle cx="130" cy="145" r="10" fill="#ff9ac2" opacity="0.5"/>
+      
+      <!-- Smile -->
+      <path d="M85 155 Q100 165 115 155" stroke="#1a1a2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      
+      <!-- Arms holding heart -->
+      <ellipse cx="60" cy="160" rx="15" ry="35" fill="#ffb3c6" transform="rotate(-30 60 160)"/>
+      <ellipse cx="140" cy="160" rx="15" ry="35" fill="#ffb3c6" transform="rotate(30 140 160)"/>
+      
+      <!-- Big heart -->
+      <g transform="translate(100 180)">
+        <path d="M0,-15 C-25,-35 -45,-15 -20,10 L0,25 L20,10 C45,-15 25,-35 0,-15 Z" 
+              fill="url(#heartGlow)"
+              stroke="#fff" stroke-width="2"/>
+        <!-- Heart shine -->
+        <circle cx="-8" cy="-8" r="5" fill="rgba(255,255,255,0.6)"/>
+      </g>
+
+      <!-- Little hearts floating -->
+      <text x="40" y="100" font-size="20" fill="#ff6b9d" opacity="0.7">💕</text>
+      <text x="150" y="110" font-size="16" fill="#ff9ac2" opacity="0.7">💗</text>
+    </svg>
+
+    <div class="question-box">
+      <div class="question" id="question">
+        Will you be my Valentine?
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="yes">YES 💚</button>
+      <button id="no">NO ❌</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const question = document.getElementById("question");
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const screen = document.getElementById("screen");
+
+let stage = 0;
+let dodge = 0;
+let angryInterval = null;
+
+const questions = [
+  "Will you be my Valentines?",
+  "Can you be my Valentines?🥺",
+  "Can we date on Valentines?"
+];
+
+/* 🌸 Falling petals */
+setInterval(() => {
+  const p = document.createElement("div");
+  p.className = "petal";
+  p.innerHTML = ["🌸","💗","🌹","💖"][Math.floor(Math.random()*4)];
+  p.style.left = Math.random()*100+"vw";
+  p.style.animationDuration = (Math.random()*3+4)+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),7000);
+},500);
+
+/* NO movement */
+function moveNo() {
+  no.style.position = "absolute";
+  no.style.left = Math.random()*200 - 100 + "px";
+  no.style.top = Math.random()*120 - 60 + "px";
+}
+
+no.addEventListener("mouseenter", () => {
+  if(stage === 2 && dodge < 5){
+    moveNo();
+    dodge++;
+    if(dodge === 5) angryMode();
+  }
+});
+
+no.addEventListener("click", () => {
+  if(stage < 2){
+    stage++;
+    question.textContent = questions[stage];
+    yes.style.transform = "scale(1.2)";
+    no.style.transform = "scale(0.85)";
+  }
+});
+
+/* 😡 Angry mode with automatic vanish */
+function angryMode(){
+  no.classList.add("angry");
+  no.innerHTML = "😡";
+  
+  // Move angry emoji around
+  angryInterval = setInterval(()=>{
+    no.style.left = Math.random()*(window.innerWidth-80)+"px";
+    no.style.top = Math.random()*(window.innerHeight-80)+"px";
+  },700);
+  
+  // Fade out angry emoji after 5 seconds
+  setTimeout(() => {
+    no.classList.add("fade-out");
+  }, 5000);
+  
+  // Remove NO button completely after 5 minutes (300000ms)
+  setTimeout(() => {
+    clearInterval(angryInterval);
+    no.remove();
+  }, 300000);
+}
+
+/* YES win */
+yes.addEventListener("click", () => {
+  screen.innerHTML = `
+    <div class="victory">
+      <div class="title">🎮 GAME CLEAR 🎮</div>
+      <div style="font-size:120px">🌹💐</div>
+      <div class="question">IT'S A DATE, YOU WON MY HEART!💕</div>
+      <p style="margin-top:20px;color:#4ade80;font-family:'Press Start 2P'">
+        +1000 LOVE POINTS
+      </p>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
